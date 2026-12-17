@@ -12,10 +12,10 @@ tocar KWin, sin extensiones del compositor y sin permisos de root: `getabflop`
 observa el atajo con la extensión RECORD de X11 y pinta un overlay Qt sobre una
 captura de la ventana saliente.
 
-> **Estado: M0 completado.** El esqueleto del proyecto, la configuración, el
-> diagnóstico (`getabflop doctor`) y la base de geometría/easing están listos.
-> La captura (M1), el overlay (M2) y la integración con Alt+Tab (M3) llegan en
-> los siguientes hitos. Ver [Roadmap](#roadmap).
+> **Estado: M1 completado.** El esqueleto del proyecto, la configuración, el
+> diagnóstico (`getabflop doctor`) y la captura de la ventana activa
+> (`getabflop snap`) están listos. El overlay (M2) y la integración con Alt+Tab
+> (M3) llegan en los siguientes hitos. Ver [Roadmap](#roadmap).
 
 ## Requisitos
 
@@ -43,8 +43,14 @@ sin Addons ni WebEngine), así que la instalación es bastante ligera.
 
 ```bash
 getabflop doctor          # diagnostica tu entorno
+getabflop snap            # guarda la ventana activa en getabflop-snap.png
+getabflop snap -o otra.png --window 0x3a00007
 getabflop --version
 ```
+
+`snap` captura la parte visible de la ventana con `XGetImage` y la guarda como
+PNG. Es la herramienta de depuración de M1: sirve para comprobar que la captura
+sale limpia aunque haya otras ventanas encima y que los colores son correctos.
 
 `doctor` comprueba, en este orden:
 
@@ -118,7 +124,7 @@ Más detalle en [`docs/DESIGN.md`](docs/DESIGN.md).
 | Hito | Contenido | Estado |
 |---|---|---|
 | M0 | Repo, licencia, `pyproject.toml`, configuración, easing/geometría, `doctor`, CI | ✅ |
-| M1 | `getabflop snap`: captura de la ventana activa a PNG | ⏳ |
+| M1 | `getabflop snap`: captura de la ventana activa a PNG | ✅ |
 | M2 | `getabflop demo`: overlay Qt y efectos sobre una captura | ⏳ |
 | M3 | Daemon + XRecord: Alt+Tab real, cancelación, repetición | ⏳ |
 | M4 | Catálogo de efectos, config con hot-reload, autostart | ⏳ |
@@ -146,7 +152,11 @@ src/getabflop/
 ├─ doctor.py       # diagnóstico del entorno
 ├─ easing.py       # curvas de animación
 ├─ geometry.py     # Rect y dirección de salida (puro)
-└─ x11/            # backend X11 (RECORD, EWMH, captura) — hitos M1+
+├─ raster.py       # Capture (bytes X11) → QImage
+├─ snap.py         # comando `getabflop snap`
+└─ x11/            # backend X11 (python-xlib, imports diferidos)
+   ├─ capture.py   # Capture: datos crudos + validación de formato
+   └─ display.py   # conexión, EWMH, geometría y XGetImage
 ```
 
 ## Licencia

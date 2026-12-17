@@ -64,10 +64,10 @@ def test_cli_version(capsys: pytest.CaptureFixture[str]) -> None:
 
 
 def test_cli_pending_command(capsys: pytest.CaptureFixture[str]) -> None:
-    assert main(["snap"]) == 2
+    assert main(["demo"]) == 2
     captured = capsys.readouterr()
-    assert "snap" in captured.err
-    assert "M1" in captured.err
+    assert "demo" in captured.err
+    assert "M2" in captured.err
 
 
 def test_cli_doctor(capsys: pytest.CaptureFixture[str]) -> None:

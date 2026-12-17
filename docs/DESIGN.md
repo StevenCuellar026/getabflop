@@ -42,8 +42,9 @@ mientras la ventana nueva ya está visible debajo.
 | `easing.py` | M0 ✅ | Curvas puras `[0,1] → progreso` con registro por nombre. |
 | `geometry.py` | M0 ✅ | `Rect`, `compute_direction` (dirección de salida de la losa). |
 | `doctor.py` | M0 ✅ | Diagnóstico del entorno en tabla `OK/WARN/FAIL`. |
-| `x11/capture.py` | M1 | `XGetImage` de la ventana activa → bytes crudos → `QImage`. |
-| `x11/display.py` | M1 | Conexión, átomos EWMH, ventana activa, geometría, DPI. |
+| `x11/capture.py` | M1 ✅ | `Capture` (bytes crudos + validación de stride/formato). |
+| `x11/display.py` | M1 ✅ | Conexión, EWMH, ventana activa, geometría y `XGetImage` de la región visible. |
+| `raster.py` / `snap.py` | M1 ✅ | `Capture` → `QImage` (RGB32/RGB16/RGB555) y comando `getabflop snap`. |
 | `x11/record.py` | M3 | Contexto RECORD: press/release de la combinación configurada. |
 | `overlay.py` | M2 | `QWidget` transparente sin bordes, un overlay por pantalla. |
 | `effects.py` / `player.py` | M2 | Transformaciones por efecto y orquestación captura → animación. |

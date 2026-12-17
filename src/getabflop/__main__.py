@@ -10,7 +10,6 @@ from . import __version__
 
 # Commands that are announced in the CLI but arrive in later milestones.
 _PENDING_COMMANDS = {
-    "snap": "M1 (captura de la ventana activa)",
     "demo": "M2 (reproducción de efectos sobre una captura)",
     "daemon": "M3 (observación de Alt+Tab e integración con KWin)",
     "config": "M4 (gestión de la configuración)",
@@ -43,16 +42,47 @@ def build_parser() -> argparse.ArgumentParser:
         help="ruta alternativa al config.toml",
     )
 
+    snap = sub.add_parser(
+        "snap",
+        help="guarda un PNG de la ventana activa (útil para depurar la captura)",
+    )
+    snap.add_argument(
+        "-o",
+        "--output",
+        metavar="RUTA",
+        default=None,
+        help="archivo de salida (por defecto: getabflop-snap.png)",
+    )
+    snap.add_argument(
+        "--window",
+        metavar="ID",
+        type=_window_id,
+        default=None,
+        help="id de ventana en decimal o hexadecimal (por defecto: la activa)",
+    )
+
     for name, milestone in _PENDING_COMMANDS.items():
         sub.add_parser(name, help=f"próximamente — {milestone}")
 
     return parser
 
 
+def _window_id(value: str) -> int:
+    from .snap import parse_window_id
+
+    return parse_window_id(value)
+
+
 def _cmd_doctor(args: argparse.Namespace) -> int:
     from .doctor import run_doctor
 
     return run_doctor(config_path=args.config)
+
+
+def _cmd_snap(args: argparse.Namespace) -> int:
+    from .snap import run_snap
+
+    return run_snap(output=args.output, window_id=args.window)
 
 
 def _cmd_pending(args: argparse.Namespace) -> int:
@@ -69,6 +99,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "doctor":
         return _cmd_doctor(args)
+    if args.command == "snap":
+        return _cmd_snap(args)
     return _cmd_pending(args)
 
 
