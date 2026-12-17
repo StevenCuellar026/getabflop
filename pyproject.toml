@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "getabflop"
+version = "0.1.0.dev0"
+description = "Custom Alt+Tab slide animation for KDE Plasma (X11)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Steven Cuellar" }]
+keywords = ["kde", "plasma", "x11", "alt-tab", "animation", "pyside6"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Desktop Environment :: Window Managers",
+    "Topic :: Multimedia :: Graphics",
+]
+dependencies = [
+    # Essentials ships QtCore/QtGui/QtWidgets (all getabflop needs) without
+    # pulling Addons/WebEngine, which keeps the install light.
+    "PySide6-Essentials>=6.8",
+    "python-xlib>=0.33",
+]
+
+[project.scripts]
+getabflop = "getabflop.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/StevenCuellar026/getabflop"
+Repository = "https://github.com/StevenCuellar026/getabflop"
+Issues = "https://github.com/StevenCuellar026/getabflop/issues"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/getabflop"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+ignore = [
+    # Spanish accents and typographic punctuation are used in user-facing text.
+    "RUF001",
+    "RUF002",
+    "RUF003",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
